@@ -130,7 +130,6 @@
       '<div class="gbar"><span></span><span class="right"><a href="hoja-de-vida.html">Hoja de vida</a><a href="contacto.html">Contacto</a><a href="' + D.persona.github + '">GitHub</a></span></div>' +
       '<main class="home">' + logo("David", "logo-xl", "Beta") +
       '<p class="slogan">Portafolio de David Carvajal, Ingeniero de Sistemas en formación</p>' +
-      tabsLine("", "web") +
       '<div class="row">' + form("", "web", "h") + sideLinks() + "</div>" +
       '<div class="btns"><button class="btn" data-go>Buscar con David</button><button class="btn" data-lucky>Voy a tener suerte</button></div>' +
       '<div class="radios">Buscar en: <label><input type="radio" name="w" checked> todo el portafolio</label> <label><input type="radio" name="w" data-only> solo proyectos</label></div>' +
@@ -157,7 +156,7 @@
     sstore("david-q", q);
     var t0 = performance.now();
     var head = '<div class="rhead">' + logo("David", "logo-sm") + '<div class="rcol"><div class="formrow">' +
-      form(q, tab, "r") + sideLinks() + "</div>" + tabsLine(q, tab) + "</div></div>";
+      form(q, tab, "r") + sideLinks() + "</div></div></div>";
     var body = "", count = 0, total = 0, tabName = D.pestanas.filter(function (t) { return t.id === tab; })[0];
     tabName = tabName ? tabName.nombre : "Web";
 
@@ -216,7 +215,7 @@
     }
     var secs = ((performance.now() - t0) / 1000 + 0.13).toFixed(2).replace(".", ",");
     var from = total ? start + 1 : 0, to = start + count;
-    var bar = '<div class="rbar"><b class="t">' + esc(tabName) + '</b><span>Resultados <b>' + from + "</b> - <b>" + to + "</b> de aproximadamente <b>" + total + "</b> de <b>" + esc(q) + "</b>. (<b>" + secs + "</b> segundos)</span></div>";
+    var bar = '<div class="rbar"><span></span><span>Resultados <b>' + from + "</b> - <b>" + to + "</b> de aproximadamente <b>" + total + "</b> de <b>" + esc(q) + "</b>. (<b>" + secs + "</b> segundos)</span></div>";
     var ads = '<div class="ads"><h4>Enlaces patrocinados</h4>' + D.anuncios.map(function (a) {
       return '<div class="ad"><a href="' + a.url + '"><b>' + esc(a.titulo) + "</b></a><br>" + esc(a.texto) + '<br><span class="u">' + esc(HOST + "/" + a.url.split("#")[0]) + "</span></div>";
     }).join("") + "</div>";
