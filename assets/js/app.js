@@ -96,7 +96,7 @@
     }).join("") + '<a href="sobre-mi.html">más&nbsp;»</a></div>';
   }
   function sideLinks() {
-    return '<span class="side"><a href="buscar.html?q=David+Carvajal&amp;num=all">Búsqueda avanzada</a><br><a href="#" data-prefs>Preferencias</a><br><a href="habilidades.html">Herramientas</a></span>';
+    return '<span class="side"><a href="buscar.html?q=David+Carvajal&amp;num=all">Búsqueda avanzada</a><br><a href="#" data-prefs>Preferencias</a></span>';
   }
   function wirePrefs(root) {
     root.querySelectorAll("[data-prefs]").forEach(function (a) {
@@ -127,15 +127,15 @@
   function initHome() {
     var n = D.noticias[0];
     document.getElementById("home").innerHTML =
-      '<div class="gbar"><span></span><span class="right"><a href="hoja-de-vida.html">Hoja de vida</a> | <a href="contacto.html">Contacto</a> | <a href="' + D.persona.github + '">GitHub</a></span></div>' +
+      '<div class="gbar"><span></span><span class="right"><a href="hoja-de-vida.html">Hoja de vida</a><a href="contacto.html">Contacto</a><a href="' + D.persona.github + '">GitHub</a></span></div>' +
       '<main class="home">' + logo("David", "logo-xl", "Beta") +
       '<p class="slogan">Portafolio de David Carvajal, Ingeniero de Sistemas en formación</p>' +
       tabsLine("", "web") +
-      '<div class="row">' + form("", "web", "h") + sideLinks() + "</div><br>" +
-      '<button class="btn" data-go>Buscar con David</button><button class="btn" data-lucky>Voy a tener suerte</button>' +
+      '<div class="row">' + form("", "web", "h") + sideLinks() + "</div>" +
+      '<div class="btns"><button class="btn" data-go>Buscar con David</button><button class="btn" data-lucky>Voy a tener suerte</button></div>' +
       '<div class="radios">Buscar en: <label><input type="radio" name="w" checked> todo el portafolio</label> <label><input type="radio" name="w" data-only> solo proyectos</label></div>' +
       '<p class="news"><span class="new">¡Nuevo!</span> <a href="' + n.pag + '">' + esc(n.titulo) + "</a></p>" +
-      '<div class="homefoot">' + footLinks() + "</div></main>";
+      "</main>" + '<div class="homefoot">' + footLinks() + "</div>";
     var root = document.getElementById("home");
     wire(root); wirePrefs(root);
     var f = root.querySelector("[data-search]"), input = f.querySelector("input.q");
@@ -156,8 +156,8 @@
     document.title = q + " - Buscar con David";
     sstore("david-q", q);
     var t0 = performance.now();
-    var head = '<div class="rhead">' + logo("David", "logo-sm") + "<div>" + tabsLine(q, tab) +
-      form(q, tab, "r") + '<button class="btn" data-go>Buscar</button>' + sideLinks() + "</div></div>";
+    var head = '<div class="rhead">' + logo("David", "logo-sm") + '<div class="rcol"><div class="formrow">' +
+      form(q, tab, "r") + sideLinks() + "</div>" + tabsLine(q, tab) + "</div></div>";
     var body = "", count = 0, total = 0, tabName = D.pestanas.filter(function (t) { return t.id === tab; })[0];
     tabName = tabName ? tabName.nombre : "Web";
 
@@ -249,7 +249,7 @@
     var q = sstore("david-q") || "", cache = P().get("cache");
     var back = q ? '<a href="buscar.html?q=' + encodeURIComponent(q) + '">« Volver a los resultados de <b>' + esc(q) + "</b></a>" : '<a href="index.html">« Volver al buscador</a>';
     var top = document.getElementById("top");
-    top.innerHTML = '<div class="phead">' + logo("David", "logo-sm") + form(q, "web", "p") + '<button class="btn" data-go>Buscar</button></div>' +
+    top.innerHTML = '<div class="phead">' + logo("David", "logo-sm") + form(q, "web", "p") + "</div>" +
       (cache ? '<div class="cachebox" id="cachebox"></div>' : "") + '<div class="crumbs">' + back + "</div>";
     wire(top);
     document.querySelectorAll("[data-dl]").forEach(function (a) { var k = a.getAttribute("data-dl"); if (D.descargas[k]) a.href = D.descargas[k]; });
