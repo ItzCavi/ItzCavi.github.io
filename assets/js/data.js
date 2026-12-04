@@ -25,11 +25,10 @@ window.SITE = {
 
   /* Pestañas sobre la caja de búsqueda */
   pestanas: [
-    { id: "web", nombre: "Web" },
-    { id: "imagenes", nombre: "Imágenes" },
-    { id: "noticias", nombre: "Noticias" },
+    { id: "web", nombre: "Todo" },
+    { id: "proyectos", nombre: "Proyectos" },
     { id: "juegos", nombre: "Videojuegos" },
-    { id: "descargas", nombre: "Descargas" }
+    { id: "cv", nombre: "Hoja de vida", url: "hoja-de-vida.html" }
   ],
 
   imagenes: [
@@ -73,11 +72,11 @@ window.SITE = {
       enlaces: [["Descargar PDF", "assets/docs/Hoja_de_vida_David_Carvajal.pdf"], ["Ver en línea", "hoja-de-vida.html#visor"]]
     },
     {
-      url: "videojuegos.html", peso: "11k", ruta: "videojuegos", cat: ["juegos", "descargas"],
+      url: "videojuegos.html", peso: "11k", ruta: "videojuegos", cat: ["proyectos", "juegos"],
       titulo: "Videojuegos: SoccerRandom (Godot) y Bit a Bit (Unity, Android)",
       resumen: "Juegos creados por David: SoccerRandom, un arcade de porteros en Godot 4 para Windows, y Bit a Bit, un juego en Unity para Android. Descargas incluidas.",
-      claves: "videojuegos juegos game games godot unity c# gdscript android apk exe windows soccer random futbol portero bit a bit descargar jugar",
-      enlaces: [["SoccerRandom", "videojuegos.html#soccerrandom"], ["Bit a Bit", "videojuegos.html#bitabit"], ["Descargas", "videojuegos.html#descargas"]]
+      claves: "videojuegos juegos pseudoaleatorios aleatorio penaltis game games godot unity c# gdscript android apk exe windows soccer random futbol portero bit a bit descargar jugar",
+      enlaces: [["¿Qué es SoccerRandom?", "videojuegos.html#que-es-soccerrandom"], ["SoccerRandom", "videojuegos.html#soccerrandom"], ["Bit a Bit", "videojuegos.html#bitabit"], ["Descargas", "videojuegos.html#descargas"]]
     },
     {
       url: "machine-learning.html", peso: "13k", ruta: "machine-learning", cat: ["proyectos", "datos"],

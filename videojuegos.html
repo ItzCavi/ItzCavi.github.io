@@ -26,13 +26,24 @@
  <p>Arcade 2D de penaltis en el que eres el portero. Los disparos se deciden con <b>generadores de números pseudoaleatorios programados desde cero</b>, así que el juego es también un experimento de simulación.</p>
  <ul>
   <li><b>Generadores propios:</b> Cuadrado Medio y Congruencial Lineal (<a href="simulacion.html">ver cómo funcionan</a>).</li>
-  <li><b>Contenido:</b> 4 niveles de dificultad, logros, ranking, opciones, créditos y pantalla de game over.</li>
+  <li><b>Contenido:</b> 5 niveles de dificultad (de Fácil a Final), logros, ranking, opciones, créditos y pantalla de game over.</li>
   <li><b>Arquitectura:</b> singletons <code>GameManager</code>, <code>AudioManager</code> y <code>Transition</code> para estado, sonido y escenas.</li>
   <li><b>Controles:</b> teclado (A, Q, W, E, D para lanzarse en cada dirección).</li>
  </ul>
  <div class="actions"><a class="btn btn-primary" data-dl="soccerExe" href="#">Descargar para Windows (.exe)</a> <a class="btn" data-dl="soccerZip" href="#">Código del proyecto (.zip)</a></div>
  </div>
 </div>
+<section id="que-es-soccerrandom"><h2>¿Qué es SoccerRandom?</h2>
+<p>SoccerRandom es un juego de penaltis hecho para el curso de <b>Modelamiento y Simulación</b>. Tú eres el portero y tienes que adivinar hacia dónde va cada disparo. La gracia está en que el pateador no usa la función aleatoria del motor: cada tiro sale de un <b>generador de números pseudoaleatorios</b> que programé desde cero.</p>
+<p>Un número pseudoaleatorio parece al azar, pero sale de una fórmula a partir de una semilla. Con la misma semilla, la secuencia se repite siempre igual. El juego usa la hora del sistema como semilla, así que cada partida es distinta.</p>
+<p>Antes de jugar eliges el generador, y cada uno se siente diferente:</p>
+<ul>
+ <li><b>Cuadrado Medio:</b> eleva la semilla al cuadrado y toma los dígitos del centro. En el juego tiende a mandar los tiros al centro del arco (40 % de probabilidad), así que es <b>más predecible</b>.</li>
+ <li><b>Congruencial Lineal:</b> usa la fórmula x(n+1) = (a·x(n) + c) mod m. En el juego reparte más tiros a las esquinas (28 % a la izquierda y 36 % a la derecha), así que es <b>más caótico</b>.</li>
+</ul>
+<p>Cada tiro funciona así: el generador entrega un número entre 0 y 1, ese número cae en uno de cinco rangos (izquierda, arriba a la izquierda, centro, arriba a la derecha y derecha) y el balón vuela a esa zona. Si te lanzas al mismo lado, atajas y sumas 100 puntos. Cada 5 atajadas el balón va más rápido, y pasas de Fácil a Normal, Difícil, Experto y Final. Al terminar, tu puntaje entra al ranking.</p>
+<p class="note">Así, el juego sirve para comparar en la práctica dos métodos clásicos de simulación: se nota cuál es más fácil de "leer" y cuál se parece más al azar. <a href="simulacion.html">Mira y prueba los generadores aquí</a>.</p>
+</section>
 <div class="feature" id="bitabit">
  <div class="bigcover"><span class="logo" style="font-size:44px"><span>B</span><span>i</span><span>t</span> <span>a</span> <span>B</span><span>i</span><span>t</span></span></div>
  <div><h3>Bit a Bit</h3>

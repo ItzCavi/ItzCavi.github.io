@@ -92,8 +92,9 @@
   }
   function tabsLine(q, cur, base) {
     return '<div class="tabsmall">' + D.pestanas.map(function (t) {
-      return t.id === cur ? "<b>" + esc(t.nombre) + "</b>" : '<a href="' + href(base || "buscar.html", q || "David Carvajal", t.id) + '">' + esc(t.nombre) + "</a>";
-    }).join("") + '<a href="sobre-mi.html">más&nbsp;»</a></div>';
+      if (t.id === cur) return "<b>" + esc(t.nombre) + "</b>";
+      return '<a href="' + (t.url || href(base || "buscar.html", q || "David Carvajal", t.id)) + '">' + esc(t.nombre) + "</a>";
+    }).join("") + "</div>";
   }
   function sideLinks() {
     return '<span class="side"><a href="buscar.html?q=David+Carvajal&amp;num=all">Búsqueda avanzada</a><br><a href="#" data-prefs>Preferencias</a></span>';
@@ -130,6 +131,7 @@
       '<div class="gbar"><span></span><span class="right"><a href="hoja-de-vida.html">Hoja de vida</a><a href="contacto.html">Contacto</a><a href="' + D.persona.github + '">GitHub</a></span></div>' +
       '<main class="home">' + logo("David", "logo-xl", "Beta") +
       '<p class="slogan">Portafolio de David Carvajal, Ingeniero de Sistemas en formación</p>' +
+      tabsLine("", "web") +
       '<div class="row">' + form("", "web", "h") + sideLinks() + "</div>" +
       '<div class="btns"><button class="btn" data-go>Buscar con David</button><button class="btn" data-lucky>Voy a tener suerte</button></div>' +
       '<div class="radios">Buscar en: <label><input type="radio" name="w" checked> todo el portafolio</label> <label><input type="radio" name="w" data-only> solo proyectos</label></div>' +
@@ -156,7 +158,7 @@
     sstore("david-q", q);
     var t0 = performance.now();
     var head = '<div class="rhead">' + logo("David", "logo-sm") + '<div class="rcol"><div class="formrow">' +
-      form(q, tab, "r") + sideLinks() + "</div></div></div>";
+      form(q, tab, "r") + sideLinks() + "</div>" + tabsLine(q, tab) + "</div></div>";
     var body = "", count = 0, total = 0, tabName = D.pestanas.filter(function (t) { return t.id === tab; })[0];
     tabName = tabName ? tabName.nombre : "Web";
 
