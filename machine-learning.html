@@ -8,7 +8,7 @@
 <meta property="og:title" content="Machine learning — David Carvajal">
 <meta property="og:description" content="Modelo de riesgo de impago con scikit-learn y analizador interactivo de modelos de regresión.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/app.js" defer></script>
@@ -36,19 +36,18 @@
  <div class="scroll"><table>
  <tr><th>Modelo</th><th>AUC-PR (CV)</th><th>ROC-AUC (test)</th><th>F1 (test)</th><th>Puntaje</th></tr>
  <tr><td>Línea base</td><td>0,048</td><td>0,500</td><td>0,091</td><td>—</td></tr>
- <tr class="win"><td>Regresión logística ✓</td><td>0,148</td><td>0,655</td><td>0,164</td><td>0,976</td></tr>
+ <tr class="win"><td>Regresión logística</td><td>0,148</td><td>0,655</td><td>0,164</td><td>0,976</td></tr>
  <tr><td>Árbol de decisión</td><td>0,088</td><td>0,556</td><td>0,105</td><td>0,367</td></tr>
  <tr><td>Random Forest</td><td>0,151</td><td>0,635</td><td>0,140</td><td>0,600</td></tr>
  <tr><td>Gradient Boosting</td><td>0,146</td><td>0,647</td><td>0,165</td><td>0,721</td></tr>
  </table></div>
  <p style="color:var(--muted);font-size:14px">Random Forest tuvo un AUC-PR apenas mayor, pero con mucha más variación entre folds y sobreajuste (brecha de 0,21), así que la regresión logística ganó por consistencia y velocidad.</p>
- <img src="assets/img/ml-comparacion.jpg" alt="Panel de gráficos: validación cruzada, curvas ROC y precisión-recall, escalabilidad, puntajes, matriz de confusión e importancia de variables" loading="lazy" style="border-radius:10px;border:1px solid var(--line);margin-top:12px">
+ <img src="assets/img/ml-comparacion.jpg" alt="Panel de gráficos: validación cruzada, curvas ROC y precisión-recall, escalabilidad, puntajes, matriz de confusión e importancia de variables" loading="lazy" style="border:1px solid var(--line);margin-top:12px">
  <div class="actions"><a class="btn" href="https://github.com/ItzCavi/mlops_repo_DCV" rel="noopener">Ver repositorio en GitHub</a></div>
  </div>
 </div>
 <div class="feature" id="reto1">
- <div style="display:grid;place-items:center;min-height:220px;border-radius:10px;background:#0f1720;color:#7ee2a8;font-family:'JetBrains Mono',Consolas,monospace;font-size:15px;padding:20px;text-align:left">
- <pre style="background:none;border:0;color:inherit;margin:0">fuerza = f(grosor)
+ <div><pre>fuerza = f(grosor)
 modelos: lineal · polinomial
          KNN · árbol · RF
          redes neuronales (GD)
@@ -57,7 +56,7 @@ métricas: R² · RMSE · MAE · MSE</pre></div>
  <div class="tags"><span>React</span><span>Recharts</span><span>PapaParse</span><span>Regresión</span></div>
  <p>Herramienta web que ajusta y compara 8 modelos sobre datos de grosor y fuerza de fractura: desde mínimos cuadrados hasta redes neuronales entrenadas con descenso de gradiente, todo en el navegador.</p>
  <ul><li>Carga de datos CSV con validación.</li><li>Gráficos de ajuste y tabla de métricas (R², RMSE, MAE, MSE) para elegir el mejor modelo.</li></ul>
- <div class="actions"><a class="btn btn-primary" href="proyectos/reto1.html">▶ Abrir el analizador</a></div>
+ <div class="actions"><a class="btn btn-primary" href="proyectos/reto1.html">Abrir el analizador</a></div>
  </div>
 </div>
 <div class="next"><a href="videojuegos.html">← Videojuegos</a><a href="simulacion.html">Simulación de sistemas →</a></div>

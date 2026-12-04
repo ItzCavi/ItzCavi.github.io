@@ -8,7 +8,7 @@
 <meta property="og:title" content="Arquitectura de software — hexagonal y patrones de diseño">
 <meta property="og:description" content="Refactorización de TripBalance a arquitectura hexagonal con patrones Builder, Adapter, Observer y Strategy.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/app.js" defer></script>
@@ -34,10 +34,10 @@
 </div>
 <section id="patrones"><h2>Patrones de diseño aplicados</h2>
 <div class="grid">
- <div class="card"><h3>🏗️ Builder</h3><p><code>TripBuilder</code> y <code>UserBuilder</code> construyen entidades paso a paso con validaciones (nombre, correo, duplicados) y generan el código único del viaje.</p></div>
- <div class="card"><h3>🔌 Adapter</h3><p>Una misma interfaz de almacenamiento con adaptadores para MongoDB y localStorage, intercambiables sin cambiar la lógica.</p></div>
- <div class="card"><h3>📣 Observer</h3><p><code>TripSubject</code> notifica a observadores de gastos, participantes y viajes cuando algo cambia.</p></div>
- <div class="card"><h3>➗ Strategy</h3><p>El reparto de gastos es intercambiable: partes iguales, por porcentaje o personalizado.</p></div>
+ <div class="card"><h3>Builder</h3><p><code>TripBuilder</code> y <code>UserBuilder</code> construyen entidades paso a paso con validaciones (nombre, correo, duplicados) y generan el código único del viaje.</p></div>
+ <div class="card"><h3>Adapter</h3><p>Una misma interfaz de almacenamiento con adaptadores para MongoDB y localStorage, intercambiables sin cambiar la lógica.</p></div>
+ <div class="card"><h3>Observer</h3><p><code>TripSubject</code> notifica a observadores de gastos, participantes y viajes cuando algo cambia.</p></div>
+ <div class="card"><h3>Strategy</h3><p>El reparto de gastos es intercambiable: partes iguales, por porcentaje o personalizado.</p></div>
 </div>
 <pre>const trip = new TripBuilder()
   .setName("Viaje a Cartagena")
