@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulación de sistemas — generadores pseudoaleatorios</title>
+<meta name="description" content="Métodos del Cuadrado Medio y Congruencial Lineal implementados por David Carvajal, con demo interactiva.">
+<meta property="og:title" content="Simulación de sistemas — generadores pseudoaleatorios">
+<meta property="og:description" content="Métodos del Cuadrado Medio y Congruencial Lineal implementados por David Carvajal, con demo interactiva.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</head>
+<body data-page="content">
+<div id="top"></div>
+<main class="page" id="main">
+<div class="hero"><div class="kicker">Proyectos · Modelamiento y Simulación</div><h1>Simulación de sistemas</h1><p class="lead">Para simular un sistema hacen falta números aleatorios. Estos son los generadores que programé desde cero y que controlan los tiros de SoccerRandom.</p><div class="stripe"></div></div>
+
+<section id="generadores"><h2>Los generadores</h2>
+<div class="grid">
+ <div class="card"><h3>Método del Cuadrado Medio</h3><p>Se eleva la semilla al cuadrado y se toman los dígitos centrales como siguiente número. Es simple, pero puede degenerar en ciclos cortos o en cero, lo que ayuda a entender por qué hacen falta pruebas de aleatoriedad.</p>
+ <pre>x(n+1) = dígitos_centrales(x(n)²)</pre></div>
+ <div class="card"><h3>Método Congruencial Lineal</h3><p>Cada número sale del anterior con una fórmula lineal y un módulo. Con los parámetros de Numerical Recipes y m = 2³¹−1 tiene un periodo largo y es rápido.</p>
+ <pre>x(n+1) = (a·x(n) + c) mod m
+a = 1664525, c = 1013904223
+m = 2147483647</pre></div>
+</div></section>
+<section id="demo"><h2>Pruébalo</h2>
+<div class="card">
+ <p>Genera 500 números en [0, 1) y mira cómo se distribuyen en 10 intervalos. Una distribución uniforme debería dar barras parecidas, de unos 50 valores cada una.</p>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+  <label>Método<br><select id="m" class="btn"><option value="lcg">Congruencial Lineal</option><option value="ms">Cuadrado Medio</option></select></label>
+  <label>Semilla<br><input id="s" class="btn" type="number" value="1234" style="width:120px"></label>
+  <button id="go" class="btn btn-primary">Generar</button>
+ </div>
+ <div id="hist" style="display:flex;align-items:flex-end;gap:6px;height:180px;margin-top:18px;border-bottom:1px solid var(--line)"></div>
+ <p id="out" style="font-size:14px"></p>
+</div></section>
+<section><h2>Dónde se usa</h2>
+<p>Los dos generadores son clases de GDScript (<code>MidSquareRNG</code> y <code>LinearCongruentialRNG</code>) que el juego <a href="videojuegos.html#soccerrandom">SoccerRandom</a> usa para decidir hacia dónde va cada disparo. El proyecto incluye una escena de prueba (<code>TestRNG</code>) para revisar la salida de cada método.</p></section>
+<script>
+(function(){
+ function ms(seed,n){var d=4,x=seed%10000;if(x<1000)x+=1000;var r=[];for(var i=0;i<n;i++){var s=String(x*x).padStart(8,"0");x=parseInt(s.substr(2,4),10);r.push(x/10000);}return r;}
+ function lcg(seed,n){var a=1664525n,c=1013904223n,m=2147483647n,x=BigInt(seed),r=[];for(var i=0;i<n;i++){x=(a*x+c)%m;r.push(Number(x)/2147483647);}return r;}
+ function run(){var seed=Math.abs(parseInt(document.getElementById("s").value,10))||1;var m=document.getElementById("m").value;var v=m==="ms"?ms(seed,500):lcg(seed,500);
+  var b=new Array(10).fill(0);v.forEach(function(x){b[Math.min(9,Math.floor(x*10))]++;});var mx=Math.max.apply(null,b);
+  var cols=["var(--c1)","var(--c2)","var(--c3)","var(--c4)"];
+  document.getElementById("hist").innerHTML=b.map(function(k,i){return '<div title="'+k+'" style="flex:1;height:'+(k/mx*100)+'%;background:'+cols[i%4]+';border-radius:4px 4px 0 0"></div>';}).join("");
+  var chi=b.reduce(function(s,k){return s+Math.pow(k-50,2)/50;},0);var uniq=new Set(v).size;
+  document.getElementById("out").innerHTML="Valores distintos: <b>"+uniq+"</b> de 500 · Chi-cuadrado: <b>"+chi.toFixed(2).replace(".",",")+"</b> (con 9 grados de libertad, menos de 16,92 es compatible con una distribución uniforme al 95 %)"+(uniq<100?" · El generador entró en un ciclo corto.":"");}
+ document.getElementById("go").addEventListener("click",run);run();
+})();
+</script>
+<div class="next"><a href="machine-learning.html">← Machine learning</a><a href="arquitectura.html">Arquitectura de software →</a></div>
+</main>
+</body>
+</html>

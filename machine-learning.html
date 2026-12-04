@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine learning — David Carvajal</title>
+<meta name="description" content="Modelo de riesgo de impago con scikit-learn y analizador interactivo de modelos de regresión.">
+<meta property="og:title" content="Machine learning — David Carvajal">
+<meta property="og:description" content="Modelo de riesgo de impago con scikit-learn y analizador interactivo de modelos de regresión.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</head>
+<body data-page="content">
+<div id="top"></div>
+<main class="page" id="main">
+<div class="hero"><div class="kicker">Proyectos · Datos y ML</div><h1>Machine learning</h1><p class="lead">Modelos que se eligen con métricas que tienen sentido para el problema, no solo con la más alta.</p><div class="stripe"></div></div>
+
+<div class="feature" id="mlops" style="grid-template-columns:1fr">
+ <div><h3>Riesgo de impago de créditos (MLOps)</h3>
+ <div class="tags"><span>Python</span><span>scikit-learn</span><span>pandas</span><span>Jupyter</span><span>joblib</span></div>
+ <p>Pipeline en etapas (carga y EDA, ingeniería de variables, entrenamiento y evaluación) que predice qué créditos no se pagarán a tiempo. Solo el <b>4,7 %</b> de los créditos son impagos: un modelo que siempre dice "paga" tendría 95 % de accuracy y no detectaría ninguno. Por eso la métrica principal es <b>AUC-PR</b>.</p>
+ <ul>
+  <li>Preprocesamiento dentro de cada <i>pipeline</i> para evitar fuga de información entre folds.</li>
+  <li>Validación cruzada estratificada de 5 folds y umbral de decisión que maximiza F1.</li>
+  <li>Selección por puntaje ponderado: rendimiento (60 %), consistencia (20 %) y escalabilidad (20 %), configurable en <code>config.JSON</code>.</li>
+  <li>Importancia de variables por permutación: plazo, mora y puntaje de Datacrédito son las más influyentes.</li>
+ </ul>
+ <div class="kpis">
+  <div class="kpi"><b>0,148</b><span>AUC-PR (CV) del modelo elegido, 3× la línea base de 0,047</span></div>
+  <div class="kpi"><b>0,692</b><span>ROC-AUC en validación cruzada</span></div>
+  <div class="kpi"><b>0,976</b><span>puntaje total de selección</span></div>
+ </div>
+ <div class="scroll"><table>
+ <tr><th>Modelo</th><th>AUC-PR (CV)</th><th>ROC-AUC (test)</th><th>F1 (test)</th><th>Puntaje</th></tr>
+ <tr><td>Línea base</td><td>0,048</td><td>0,500</td><td>0,091</td><td>—</td></tr>
+ <tr class="win"><td>Regresión logística ✓</td><td>0,148</td><td>0,655</td><td>0,164</td><td>0,976</td></tr>
+ <tr><td>Árbol de decisión</td><td>0,088</td><td>0,556</td><td>0,105</td><td>0,367</td></tr>
+ <tr><td>Random Forest</td><td>0,151</td><td>0,635</td><td>0,140</td><td>0,600</td></tr>
+ <tr><td>Gradient Boosting</td><td>0,146</td><td>0,647</td><td>0,165</td><td>0,721</td></tr>
+ </table></div>
+ <p style="color:var(--muted);font-size:14px">Random Forest tuvo un AUC-PR apenas mayor, pero con mucha más variación entre folds y sobreajuste (brecha de 0,21), así que la regresión logística ganó por consistencia y velocidad.</p>
+ <img src="assets/img/ml-comparacion.jpg" alt="Panel de gráficos: validación cruzada, curvas ROC y precisión-recall, escalabilidad, puntajes, matriz de confusión e importancia de variables" loading="lazy" style="border-radius:10px;border:1px solid var(--line);margin-top:12px">
+ <div class="actions"><a class="btn" href="https://github.com/ItzCavi/mlops_repo_DCV" rel="noopener">Ver repositorio en GitHub</a></div>
+ </div>
+</div>
+<div class="feature" id="reto1">
+ <div style="display:grid;place-items:center;min-height:220px;border-radius:10px;background:#0f1720;color:#7ee2a8;font-family:'JetBrains Mono',Consolas,monospace;font-size:15px;padding:20px;text-align:left">
+ <pre style="background:none;border:0;color:inherit;margin:0">fuerza = f(grosor)
+modelos: lineal · polinomial
+         KNN · árbol · RF
+         redes neuronales (GD)
+métricas: R² · RMSE · MAE · MSE</pre></div>
+ <div><h3>Analizador de modelos: grosor vs. fuerza de fractura</h3>
+ <div class="tags"><span>React</span><span>Recharts</span><span>PapaParse</span><span>Regresión</span></div>
+ <p>Herramienta web que ajusta y compara 8 modelos sobre datos de grosor y fuerza de fractura: desde mínimos cuadrados hasta redes neuronales entrenadas con descenso de gradiente, todo en el navegador.</p>
+ <ul><li>Carga de datos CSV con validación.</li><li>Gráficos de ajuste y tabla de métricas (R², RMSE, MAE, MSE) para elegir el mejor modelo.</li></ul>
+ <div class="actions"><a class="btn btn-primary" href="proyectos/reto1.html">▶ Abrir el analizador</a></div>
+ </div>
+</div>
+<div class="next"><a href="videojuegos.html">← Videojuegos</a><a href="simulacion.html">Simulación de sistemas →</a></div>
+</main>
+</body>
+</html>

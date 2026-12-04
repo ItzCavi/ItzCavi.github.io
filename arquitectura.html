@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura de software — hexagonal y patrones de diseño</title>
+<meta name="description" content="Refactorización de TripBalance a arquitectura hexagonal con patrones Builder, Adapter, Observer y Strategy.">
+<meta property="og:title" content="Arquitectura de software — hexagonal y patrones de diseño">
+<meta property="og:description" content="Refactorización de TripBalance a arquitectura hexagonal con patrones Builder, Adapter, Observer y Strategy.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</head>
+<body data-page="content">
+<div id="top"></div>
+<main class="page" id="main">
+<div class="hero"><div class="kicker">Proyectos · Arquitectura</div><h1>Arquitectura de software</h1><p class="lead">Refactorizar es tomar algo que funciona y dejarlo fácil de cambiar. Así lo hice con TripBalance.</p><div class="stripe"></div></div>
+
+<div class="feature" id="hexagonal">
+ <div><img src="assets/img/tripbalance.png" alt="Logo de TripBalance" loading="lazy" style="max-width:220px;border:0;margin:auto">
+ <pre>src/
+├── domain/          # entidades y builders
+├── application/     # casos de uso, strategies, observers
+├── infrastructure/  # MongoDB, API REST
+└── presentation/    # componentes y páginas</pre></div>
+ <div><h3>TripBalance: gastos de viaje entre amigos</h3>
+ <div class="tags"><span>Next.js 14</span><span>React 18</span><span>MongoDB</span><span>Arquitectura hexagonal</span></div>
+ <p>Aplicación para dividir los gastos de un viaje: autenticación, viajes con código de invitación, gastos por categoría (alojamiento, salidas, transporte) y reparto automático entre participantes.</p>
+ <p>La reestructuré con <b>Puertos y Adaptadores</b>: el dominio no depende de Next.js ni de MongoDB, así que se puede cambiar la base de datos o la interfaz sin tocar las reglas de negocio.</p>
+ <div class="actions"><a class="btn" href="https://github.com/ItzCavi/arquitectura-refactorin" rel="noopener">Ver repositorio y documentación</a></div>
+ </div>
+</div>
+<section id="patrones"><h2>Patrones de diseño aplicados</h2>
+<div class="grid">
+ <div class="card"><h3>🏗️ Builder</h3><p><code>TripBuilder</code> y <code>UserBuilder</code> construyen entidades paso a paso con validaciones (nombre, correo, duplicados) y generan el código único del viaje.</p></div>
+ <div class="card"><h3>🔌 Adapter</h3><p>Una misma interfaz de almacenamiento con adaptadores para MongoDB y localStorage, intercambiables sin cambiar la lógica.</p></div>
+ <div class="card"><h3>📣 Observer</h3><p><code>TripSubject</code> notifica a observadores de gastos, participantes y viajes cuando algo cambia.</p></div>
+ <div class="card"><h3>➗ Strategy</h3><p>El reparto de gastos es intercambiable: partes iguales, por porcentaje o personalizado.</p></div>
+</div>
+<pre>const trip = new TripBuilder()
+  .setName("Viaje a Cartagena")
+  .setCurrency("COP")
+  .addParticipant("maria@example.com")
+  .build();</pre></section>
+<section><h2>Capas en una API .NET</h2>
+<p>En <a href="desarrollo-web.html#franchise">Franchise Manager</a> la API separa controladores, DTOs de entrada, modelos y contexto de datos (Entity Framework Core), con pruebas unitarias de los controladores y de las reglas de validación.</p></section>
+<div class="next"><a href="simulacion.html">← Simulación de sistemas</a><a href="desarrollo-web.html">Desarrollo web y móvil →</a></div>
+</main>
+</body>
+</html>

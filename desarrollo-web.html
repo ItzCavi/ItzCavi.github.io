@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desarrollo web y móvil — David Carvajal</title>
+<meta name="description" content="Franchise Manager (.NET 8 + React), QuickBite (Ionic/Angular) y automatización con APIs de Google.">
+<meta property="og:title" content="Desarrollo web y móvil — David Carvajal">
+<meta property="og:description" content="Franchise Manager (.NET 8 + React), QuickBite (Ionic/Angular) y automatización con APIs de Google.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</head>
+<body data-page="content">
+<div id="top"></div>
+<main class="page" id="main">
+<div class="hero"><div class="kicker">Proyectos · Full stack</div><h1>Desarrollo web y móvil</h1><p class="lead">Aplicaciones completas: base de datos, API, interfaz, pruebas y despliegue.</p><div class="stripe"></div></div>
+
+<div class="feature" id="franchise" style="grid-template-columns:1fr">
+ <div><h3>Franchise Manager</h3>
+ <div class="tags"><span>ASP.NET Core 8</span><span>EF Core</span><span>SQL Server</span><span>React + Vite</span><span>xUnit</span><span>Docker Compose</span></div>
+ <p>Aplicación full stack para gestionar franquicias, sus sucursales y los productos de cada sucursal, con actualización de inventario y reporte de stock por franquicia.</p>
+ <ul>
+  <li>API REST documentada con Swagger y migraciones con Entity Framework Core.</li>
+  <li>Validación en API e interfaz con mensajes claros (sin trazas de error expuestas), estados de carga y error en la UI.</li>
+  <li>Pruebas unitarias de controladores y reglas de validación con xUnit.</li>
+  <li>Todo el sistema (SQL Server, API y frontend) se levanta con <code>docker compose up --build</code>.</li>
+  <li>Desarrollado con ramas y pull requests (feature/docker, etc.).</li>
+ </ul>
+ <div class="actions"><a class="btn" href="https://github.com/ItzCavi/franchise-app" rel="noopener">Ver repositorio</a></div></div>
+</div>
+<div class="grid" style="margin-top:22px">
+ <div class="card" id="quickbite"><h3>🍔 QuickBite</h3><div class="tags"><span>Ionic 7</span><span>Angular 15</span><span>Capacitor</span><span>TypeScript</span></div>
+ <p>App móvil multiplataforma de pedidos de comida con filtro por categorías, empaquetada con Capacitor para Android e iOS.</p>
+ <div class="actions"><a class="btn" href="https://github.com/ItzCavi/QuickBite" rel="noopener">Repositorio</a></div></div>
+ <div class="card" id="descuentos"><h3>🎓 Legalización de descuentos</h3><div class="tags"><span>Node.js</span><span>Google Forms API</span><span>Sheets API</span><span>Drive API</span></div>
+ <p>Automatiza el trámite de descuentos estudiantiles de la Universidad Católica Luis Amigó: lee el formulario, crea carpetas por estudiante en Drive, sube documentos y actualiza la matriz de seguimiento.</p>
+ <div class="actions"><a class="btn" href="https://github.com/ItzCavi/descuentos" rel="noopener">Repositorio</a></div></div>
+ <div class="card"><h3>🧳 TripBalance</h3><div class="tags"><span>Next.js</span><span>MongoDB</span></div>
+ <p>Gastos de viaje compartidos con arquitectura hexagonal.</p>
+ <div class="actions"><a class="btn" href="arquitectura.html">Ver detalle</a></div></div>
+</div>
+<div class="next"><a href="arquitectura.html">← Arquitectura de software</a><a href="habilidades.html">Habilidades →</a></div>
+</main>
+</body>
+</html>
