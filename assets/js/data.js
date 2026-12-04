@@ -6,7 +6,8 @@ window.SITE = {
     ciudad: "Medellín, Colombia",
     email: "David.carvajalvil@gmail.com",
     github: "https://github.com/ItzCavi",
-    usuario: "ItzCavi"
+    usuario: "ItzCavi",
+    linkedin: "https://www.linkedin.com/in/david-c-63685625b/"
   },
 
   /* Descargas pesadas: GitHub Pages no admite archivos de más de 100 MB,
@@ -60,7 +61,7 @@ window.SITE = {
     {
       url: "sobre-mi.html", peso: "9k", ruta: "sobre-mi", cat: ["perfil"],
       titulo: "David Carvajal — Ingeniero de Sistemas en formación | Sobre mí",
-      resumen: "Estudiante de últimos semestres de Ingeniería de Sistemas en la Universidad Católica Luis Amigó (Medellín). Desarrollo web, móvil, videojuegos y machine learning.",
+      resumen: "Estudiante de décimo semestre de Ingeniería de Sistemas en la Universidad Católica Luis Amigó (Medellín). Desarrollo web, móvil, videojuegos y machine learning.",
       claves: "david carvajal sobre mi quien informacion personal perfil biografia estudiante ingenieria sistemas medellin colombia luis amigo david itzcavi",
       enlaces: [["Perfil", "sobre-mi.html#perfil"], ["Educación", "sobre-mi.html#educacion"], ["Idiomas", "sobre-mi.html#idiomas"]]
     },
@@ -117,7 +118,7 @@ window.SITE = {
       url: "contacto.html", peso: "4k", ruta: "contacto", cat: ["perfil"],
       titulo: "Contacto — Escríbele a David Carvajal",
       resumen: "Correo, GitHub y ubicación para oportunidades laborales, prácticas o proyectos.",
-      claves: "contacto correo email mail escribir github linkedin telefono ubicacion contratar",
+      claves: "contacto correo email mail escribir github linkedin practica practicas telefono ubicacion contratar",
       enlaces: []
     },
     {

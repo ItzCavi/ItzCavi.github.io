@@ -128,7 +128,7 @@
   function initHome() {
     var n = D.noticias[0];
     document.getElementById("home").innerHTML =
-      '<div class="gbar"><span></span><span class="right"><a href="hoja-de-vida.html">Hoja de vida</a><a href="contacto.html">Contacto</a><a href="' + D.persona.github + '">GitHub</a></span></div>' +
+      '<div class="gbar"><span></span><span class="right"><a href="hoja-de-vida.html">Hoja de vida</a><a href="contacto.html">Contacto</a><a href="' + D.persona.github + '">GitHub</a><a href="' + D.persona.linkedin + '">LinkedIn</a></span></div>' +
       '<main class="home">' + logo("David", "logo-xl", "Beta") +
       '<p class="slogan">Portafolio de David Carvajal, Ingeniero de Sistemas en formación</p>' +
       tabsLine("", "web") +
